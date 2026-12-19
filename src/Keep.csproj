@@ -4,6 +4,7 @@
     <PackageProjectUrl>https://github.com/Abderrelmsd/Keep</PackageProjectUrl>
     <PackageId>Keep</PackageId>
     <Description>Secrets vault: encrypted storage, exact-match grants, on-demand rotation with version bookkeeping, events on Mesh.</Description>
+    <PackageTags>dotnet;csharp;secrets;vault;secrets-management;security</PackageTags>
     <RootNamespace>Keep</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
