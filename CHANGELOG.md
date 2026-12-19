@@ -4,6 +4,10 @@ All notable changes to Keep are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+### Changed
+
+- Internal package references aligned to the versions now in this set: Cipher 0.1.0 to 0.2.0.
+
 ### Added
 
 - GitHub Actions workflow that restores, builds, tests and packs on every push and pull request.
