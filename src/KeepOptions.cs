@@ -13,6 +13,12 @@ public sealed class KeepOptions
     /// <summary>Emit <see cref="SecretAccessed"/> on every read (feeds Chronicle/audit).</summary>
     public bool PublishAccessEvents { get; set; } = true;
 
+    /// <summary>
+    /// Allow the in-memory store outside the Development environment. By default Keep refuses it there, because secrets would be
+    /// lost on every restart. Register your own <see cref="ISecretStore"/> instead.
+    /// </summary>
+    public bool AllowInMemoryStore { get; set; }
+
     /// <summary>Optimistic-concurrency retries for rotate.</summary>
     public int MaxConcurrencyRetries { get; set; } = 3;
 }

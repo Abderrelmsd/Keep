@@ -4,12 +4,12 @@ A secrets vault. It stores, retrieves and rotates secret values for authorized c
 
 Keep is a pure vault: it hands the decrypted value to a caller allowed to see it. It does not proxy requests or call other systems.
 
-> **Status: early stage.** Keep currently holds secrets in memory only; there is no durable store yet, so secrets do not survive a restart. Use it for development and tests until a persistent store is added.
+> **Bring your own store.** Keep ships with an in-memory store only, and it does not include a database store. You add the store for your own database by implementing `ISecretStore`, then prove it with the contract tests in `abderrelmsd.Keep.Testing` (see [Storage and multi-tenancy](#storage-and-multi-tenancy)). Outside the Development environment Keep refuses to start using the in-memory store, unless you set `AllowInMemoryStore`.
 
 ## Install
 
 ```bash
-dotnet add package Keep
+dotnet add package abderrelmsd.Keep
 ```
 
 ## Quick start
@@ -64,10 +64,38 @@ Section `Keep`.
 | `AutoCreateMasterKey` | `true` | Create the master key on first use if missing |
 | `PublishAccessEvents` | `true` | Emit `keep.secret-accessed` on every read |
 | `MaxConcurrencyRetries` | `3` | Optimistic-concurrency retries during rotation |
+| `AllowInMemoryStore` | `false` | Allow the in-memory store outside the Development environment (see below) |
 
 ## Storage and multi-tenancy
 
-Persistence goes through `ISecretStore` with optimistic concurrency (`Etag`). Only the in-memory store is included, so secrets are lost on restart until you supply a durable store. To separate tenants, namespace the refs, for example `tenant/{id}/name`.
+Persistence goes through `ISecretStore` with optimistic concurrency (`Etag`). Only the in-memory store is included, and it loses every secret on restart, so a real deployment supplies its own store. To separate tenants, namespace the refs, for example `tenant/{id}/name`.
+
+**Add your store.** Implement `ISecretStore` for your database and register it before `AddKeep`:
+
+```csharp
+services.AddSingleton<ISecretStore, MyPostgresSecretStore>();
+services.AddKeep();
+```
+
+The store must make `TryCreateAsync` and `TryReplaceAsync` atomic (replace only when the stored `Etag` equals the expected one), because rotation relies on that when two callers rotate at once.
+
+**Prove it with the contract tests.** The `abderrelmsd.Keep.Testing` package has the checks Keep relies on. It does not depend on any test framework, so call it from one test in your own test project:
+
+```csharp
+[Fact]
+public Task My_store_satisfies_the_Keep_contract() =>
+    SecretStoreContract.VerifyAsync(() => new MyPostgresSecretStore(connectionString));
+```
+
+If anything fails, it throws a `ContractViolationException` listing every failed check. The checks use unique references, so a shared test database is fine.
+
+**In-memory store outside Development.** When the app runs in a host (ASP.NET Core or the generic host) whose environment is not `Development`, and no `ISecretStore` is registered, the first use of the store throws `InvalidOperationException` instead of silently keeping secrets in memory. This happens when the store is first resolved, not at startup, so an integration test that starts the app and reads a secret will catch it. To accept the in-memory store on purpose (for example in a demo), set the option:
+
+```csharp
+services.AddKeep(o => o.AllowInMemoryStore = true);
+```
+
+With no host (a plain `ServiceCollection`, as in unit tests), nothing is refused.
 
 ## Depends on
 
