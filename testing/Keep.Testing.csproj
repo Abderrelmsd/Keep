@@ -2,7 +2,7 @@
   <PropertyGroup>
     <RepositoryUrl>https://github.com/Abderrelmsd/Keep</RepositoryUrl>
     <PackageProjectUrl>https://github.com/Abderrelmsd/Keep</PackageProjectUrl>
-    <PackageId>abderrelmsd.Keep.Testing</PackageId>
+    <PackageId>Abderrelmsd.Keep.Testing</PackageId>
     <Description>Contract tests for Keep secret-store implementations: prove your ISecretStore behaves the way Keep relies on.</Description>
     <PackageTags>dotnet;csharp;secrets;vault;testing;contract-tests</PackageTags>
     <RootNamespace>Keep.Testing</RootNamespace>

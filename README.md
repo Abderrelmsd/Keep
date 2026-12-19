@@ -4,12 +4,12 @@ A secrets vault. It stores, retrieves and rotates secret values for authorized c
 
 Keep is a pure vault: it hands the decrypted value to a caller allowed to see it. It does not proxy requests or call other systems.
 
-> **Bring your own store.** Keep ships with an in-memory store only, and it does not include a database store. You add the store for your own database by implementing `ISecretStore`, then prove it with the contract tests in `abderrelmsd.Keep.Testing` (see [Storage and multi-tenancy](#storage-and-multi-tenancy)). Outside the Development environment Keep refuses to start using the in-memory store, unless you set `AllowInMemoryStore`.
+> **Bring your own store.** Keep ships with an in-memory store only, and it does not include a database store. You add the store for your own database by implementing `ISecretStore`, then prove it with the contract tests in `Abderrelmsd.Keep.Testing` (see [Storage and multi-tenancy](#storage-and-multi-tenancy)). Outside the Development environment Keep refuses to start using the in-memory store, unless you set `AllowInMemoryStore`.
 
 ## Install
 
 ```bash
-dotnet add package abderrelmsd.Keep
+dotnet add package Abderrelmsd.Keep
 ```
 
 ## Quick start
@@ -79,7 +79,7 @@ services.AddKeep();
 
 The store must make `TryCreateAsync` and `TryReplaceAsync` atomic (replace only when the stored `Etag` equals the expected one), because rotation relies on that when two callers rotate at once.
 
-**Prove it with the contract tests.** The `abderrelmsd.Keep.Testing` package has the checks Keep relies on. It does not depend on any test framework, so call it from one test in your own test project:
+**Prove it with the contract tests.** The `Abderrelmsd.Keep.Testing` package has the checks Keep relies on. It does not depend on any test framework, so call it from one test in your own test project:
 
 ```csharp
 [Fact]

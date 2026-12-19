@@ -6,7 +6,7 @@ All notable changes to Keep are recorded here. The format follows [Keep a Change
 
 ### Changed
 
-- NuGet package ID is now `abderrelmsd.Keep` (the `abderrelmsd.` prefix avoids clashes on nuget.org). Namespaces and assembly names are unchanged. Packages come from nuget.org, so the GitHub Packages feed and its sign-in are gone from `nuget.config` and CI.
+- NuGet package ID is now `Abderrelmsd.Keep` (the `Abderrelmsd.` prefix avoids clashes on nuget.org). Namespaces and assembly names are unchanged. Packages come from nuget.org, so the GitHub Packages feed and its sign-in are gone from `nuget.config` and CI.
 - README: replaced the "early stage" note with the bring-your-own-store guidance.
 - Now depends on `Microsoft.Extensions.Hosting.Abstractions` 10.0.12 (to read the host environment).
 - Internal package references aligned to the versions now in this set: Cipher 0.1.0 to 0.2.0.
