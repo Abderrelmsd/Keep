@@ -4,6 +4,8 @@ A secrets vault. It stores, retrieves and rotates secret values for authorized c
 
 Keep is a pure vault: it hands the decrypted value to a caller allowed to see it. It does not proxy requests or call other systems.
 
+> **Status: early stage.** Keep currently holds secrets in memory only; there is no durable store yet, so secrets do not survive a restart. Use it for development and tests until a persistent store is added.
+
 ## Install
 
 ```bash
