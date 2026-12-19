@@ -3,7 +3,7 @@
     <RepositoryUrl>https://github.com/Abderrelmsd/Keep</RepositoryUrl>
     <PackageProjectUrl>https://github.com/Abderrelmsd/Keep</PackageProjectUrl>
     <PackageId>Abderrelmsd.Keep</PackageId>
-    <Description>Secrets vault: encrypted storage, exact-match grants, on-demand rotation with version bookkeeping, events on Mesh.</Description>
+    <Description>Secrets vault: encrypted storage, exact-match grants, on-demand rotation with version bookkeeping, events on Mesh; a durable Postgres key store for Cipher sealed under a root key.</Description>
     <PackageTags>dotnet;csharp;secrets;vault;secrets-management;security</PackageTags>
     <RootNamespace>Keep</RootNamespace>
   </PropertyGroup>
@@ -13,7 +13,11 @@
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.12" />
     <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.12" />
     <PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" Version="10.0.12" />
-    <PackageReference Include="Abderrelmsd.Cipher" Version="0.2.0" />
-    <PackageReference Include="Abderrelmsd.Mesh" Version="0.1.0" />
+    <PackageReference Include="Abderrelmsd.Cipher" Version="0.3.0" />
+    <PackageReference Include="Abderrelmsd.Mesh" Version="0.3.0" />
+    <PackageReference Include="Npgsql" Version="10.0.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Keep.Tests" />
   </ItemGroup>
 </Project>
